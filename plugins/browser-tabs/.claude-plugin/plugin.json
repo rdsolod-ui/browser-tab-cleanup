@@ -1,6 +1,6 @@
 {
   "name": "browser-tabs",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Track and close temporary tabs from completed browser tasks.",
   "author": {
     "name": "rdsolod-ui"

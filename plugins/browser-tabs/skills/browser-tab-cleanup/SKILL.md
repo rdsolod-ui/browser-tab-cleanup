@@ -13,6 +13,16 @@ A temporary tab can close as soon as its job is finished. Keep a page open when 
 2. Track the ID returned when you open a tab. For a popup, associate the new ID with the click or opener that created it. Keep this record in task context. A tab first seen after a click could also belong to a concurrent task.
 3. Close each confirmed temporary tab after its last use. At task end, including after a failed check, review any tabs still on your list. Preserve tabs with unsaved input, uploads, pending downloads, authentication or approval in progress, or an unfinished operation. Leave a requested result open using the connector's keep-open or handoff feature when one exists.
 
+## Connectors that open a tab on attachment
+
+Some connectors create a starter tab during connection, before the agent explicitly asks for a page. When possible, use a passive browser-wide tab list before connecting and give the client a unique name for this run. Identify its starter tab from the connection's documented behavior, the exact connection event and the tabs attached to this session. A blank title alone is insufficient. A connector that attaches to the user's current tab needs a different approach.
+
+Reuse a confirmed starter tab for the check. Arrange cleanup before the first navigation so a failed check also closes it. Track any additional popups separately. A browser check that runs as a script must implement this cleanup in the script itself; installing these instructions does not start a background process.
+
+When testing a link that opens a new tab, register the observer before clicking. A `noopener` link can create a new page without an opener event. In a task-isolated browser context, also consider the context's new-page event. On timeout, reconcile that context with its pre-click tab list and the expected navigation before closing a leftover child.
+
+Some Playwright MCP versions create a page when `browser_tabs(action="list")` runs on an empty session. After closing the last owned tab, verify the tab list returned **by the close operation** or use an independent, passive browser inventory. Reconnecting for verification can itself leave a new tab. When fixing a recurring leak, test two consecutive runs and an early failure; compare exact tab IDs before and after, allowing for unrelated work in the same window.
+
 ## Cleaning up earlier tasks
 
 Use this mode when the user asks to clean up old agent tabs. First inspect the open tab list in the specified profile. For each candidate, establish both who **created this particular tab** and whether **the work that needed it has finished**.
@@ -26,4 +36,4 @@ Use this mode when the user asks to clean up old agent tabs. First inspect the o
 
 Re-read the live tab list immediately before closing. Match the browser, window, tab ID and expected page. For connectors that close by index, rebuild the ID-to-index mapping before **each** close. If the connector exposes only positions and two entries cannot be distinguished, leave both open. Use the single-tab close action. Dismiss any prompt to discard unsaved work and keep that tab open.
 
-After closing, read the list again and verify which of the selected IDs disappeared and which protected tabs are still present. If a call times out, check the current list before retrying. Report the verified count and any tabs left for ongoing work or uncertain ownership. If a connector cannot list or close tabs in the requested profile, identify that limitation.
+After closing, use the close receipt or a passive inventory to verify which of the selected IDs disappeared and which protected tabs are still present. If a call times out, check the current state before retrying. Report the verified count and any tabs left for ongoing work or uncertain ownership. If a connector cannot list or close tabs in the requested profile, identify that limitation.

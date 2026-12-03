@@ -6,10 +6,10 @@
 
 ## Codex
 
-Отправьте в Codex команду установки версии 1.0.0.
+Отправьте в Codex команду установки версии 1.0.1.
 
 ```text
-$skill-installer https://github.com/rdsolod-ui/browser-tab-cleanup/tree/v1.0.0/plugins/browser-tabs/skills/browser-tab-cleanup
+$skill-installer https://github.com/rdsolod-ui/browser-tab-cleanup/tree/v1.0.1/plugins/browser-tabs/skills/browser-tab-cleanup
 ```
 
 В новом чате вызовите `$browser-tab-cleanup`.
@@ -29,7 +29,7 @@ $skill-installer https://github.com/rdsolod-ui/browser-tab-cleanup/tree/v1.0.0/p
 Если Claude Code сообщает, что не может найти Git, выполните эти команды в терминале.
 
 ```console
-git clone --depth 1 --branch v1.0.0 https://github.com/rdsolod-ui/browser-tab-cleanup.git
+git clone --depth 1 --branch v1.0.1 https://github.com/rdsolod-ui/browser-tab-cleanup.git
 claude plugin marketplace add ./browser-tab-cleanup
 claude plugin install browser-tabs@browser-tab-skills
 ```
@@ -38,7 +38,11 @@ claude plugin install browser-tabs@browser-tab-skills
 
 ## Claude
 
-Скачайте [browser-tab-cleanup.zip из выпуска v1.0.0](https://github.com/rdsolod-ui/browser-tab-cleanup/releases/download/v1.0.0/browser-tab-cleanup.zip). В разделе **Customize → Skills** выберите загрузку навыка, укажите ZIP и включите навык. Используйте архив с именем `browser-tab-cleanup.zip`. В архив исходного кода GitHub также входят файлы каталога плагинов. [Инструкция Claude по пользовательским навыкам](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills)
+Скачайте [browser-tab-cleanup.zip из выпуска v1.0.1](https://github.com/rdsolod-ui/browser-tab-cleanup/releases/download/v1.0.1/browser-tab-cleanup.zip). В разделе **Customize → Skills** выберите загрузку навыка, укажите ZIP и включите навык. Используйте архив с именем `browser-tab-cleanup.zip`. В архив исходного кода GitHub также входят файлы каталога плагинов. [Инструкция Claude по пользовательским навыкам](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills)
+
+## Что изменилось в 1.0.1
+
+Навык учитывает стартовую вкладку, которую Playwright MCP может создать при подключении. Для проверки закрытия он использует ответ команды закрытия или отдельный список вкладок браузера. Некоторые версии Playwright MCP при запросе списка в пустом сеансе открывают новую страницу. Для скриптов с повторными запусками описана проверка этого случая и выхода по ошибке.
 
 ## Попробовать
 
