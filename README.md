@@ -26,6 +26,16 @@ $skill-installer https://github.com/rdsolod-ui/browser-tab-cleanup/tree/v1.0.0/p
 
 Вызовите `/browser-tabs:browser-tab-cleanup`. Этот же навык Claude Code может выбрать по описанию задачи. [Установка плагинов в Claude Code](https://code.claude.com/docs/en/discover-plugins)
 
+Если Claude Code сообщает, что не может найти Git, выполните эти команды в терминале.
+
+```console
+git clone --depth 1 --branch v1.0.0 https://github.com/rdsolod-ui/browser-tab-cleanup.git
+claude plugin marketplace add ./browser-tab-cleanup
+claude plugin install browser-tabs@browser-tab-skills
+```
+
+Оставьте скачанную папку на месте, пока используете её как локальный каталог плагинов. Если сеанс Claude Code был открыт во время установки, выполните в нём `/reload-plugins`.
+
 ## Claude
 
 Скачайте [browser-tab-cleanup.zip из выпуска v1.0.0](https://github.com/rdsolod-ui/browser-tab-cleanup/releases/download/v1.0.0/browser-tab-cleanup.zip). В разделе **Customize → Skills** выберите загрузку навыка, укажите ZIP и включите навык. Используйте архив с именем `browser-tab-cleanup.zip`. В архив исходного кода GitHub также входят файлы каталога плагинов. [Инструкция Claude по пользовательским навыкам](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills)
