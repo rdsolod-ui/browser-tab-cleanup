@@ -1,0 +1,16 @@
+{
+  "name": "browser-tab-skills",
+  "metadata": {
+    "description": "Skills for managing temporary tabs in a shared browser."
+  },
+  "owner": {
+    "name": "rdsolod-ui"
+  },
+  "plugins": [
+    {
+      "name": "browser-tabs",
+      "source": "./plugins/browser-tabs",
+      "description": "Clean up temporary browser tabs after agent work."
+    }
+  ]
+}
