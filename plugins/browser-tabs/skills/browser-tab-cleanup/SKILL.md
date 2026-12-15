@@ -37,3 +37,11 @@ Use this mode when the user asks to clean up old agent tabs. First inspect the o
 Re-read the live tab list immediately before closing. Match the browser, window, tab ID and expected page. For connectors that close by index, rebuild the ID-to-index mapping before **each** close. If the connector exposes only positions and two entries cannot be distinguished, leave both open. Use the single-tab close action. Dismiss any prompt to discard unsaved work and keep that tab open.
 
 After closing, use the close receipt or a passive inventory to verify which of the selected IDs disappeared and which protected tabs are still present. If a call times out, check the current state before retrying. Report the verified count and any tabs left for ongoing work or uncertain ownership. If a connector cannot list or close tabs in the requested profile, identify that limitation.
+
+## Background verification and ambiguous close results
+
+1. Record profile, window, initial user tab, owned target ID and foreground tab before navigation. The connector may create a bootstrap tab. Claim it only if creation is proven. Reuse that tab without focusing it. Do not activate a tab just to capture a screenshot.
+
+2. After a timeout on an action, reconcile the service state before retrying. After a close timeout, check an independent tab inventory if available. A fresh connection may itself create a tab. Never close by title or a stale index. Match the target ID and current ownership immediately before closing.
+
+3. Report closed, preserved for pending work, or unverified for each owned target. A bridge disconnect alone is insufficient. Check the initial user tab still exists and report any unexpected focus change. Foreground-only playback testing requires permission to switch.
